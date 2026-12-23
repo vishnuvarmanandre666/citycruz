@@ -4,6 +4,7 @@ import {
   BatteryCharging, BusFront, CalendarCheck, Car as CarIcon, CarFront, ChevronDown, Crown, Handshake, House,
   IndianRupee, MapPin, Search, ShieldCheck, Truck, Van, X,
 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { distanceKm, findArea, ZONES, type Area, type Zone } from "@/lib/areas";
 import { CARS, CATEGORIES, type Car, type Category } from "@/lib/cars";
@@ -135,8 +136,12 @@ export default function CityCruzApp() {
             }}
             className="flex w-[74px] shrink-0 flex-col items-center gap-1.5 text-xs font-bold md:w-auto md:flex-1"
           >
-            <span className={`grid size-16 place-items-center rounded-[22px] transition ${on ? "bg-violet text-lime" : "bg-paper text-ink"}`}>
-              <Icon size={26} />
+            <span className={`grid size-16 place-items-center overflow-hidden rounded-[22px] transition ${on ? "bg-violet text-lime" : "bg-paper text-ink"} ${on && c === "Hatchback" ? "ring-4 ring-violet" : ""}`}>
+              {c === "Hatchback" ? (
+                <Image src="/hatchback.png" alt="" width={64} height={64} className="size-full object-cover" />
+              ) : (
+                <Icon size={26} />
+              )}
             </span>
             {c}
           </button>
